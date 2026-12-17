@@ -78,7 +78,7 @@ ignore-names = ["test_*"]
 package-dir = {"" = "src"}
 
 [tool.setuptools.package-data]
-supriya = ["py.typed"]
+uqbar = ["py.typed", "sphinx/uqbar.css"]
 
 [dependency-groups]
 dev = [
