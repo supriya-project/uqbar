@@ -32,7 +32,9 @@ jobs:
       with:
         python-version: "3.15"
     - name: Install Graphviz
-      run: sudo apt-get install --yes graphviz graphviz-tools
+      run: |
+        sudo apt-get update
+        sudo apt-get install --yes graphviz graphviz-tools
     - name: Build docs
       run: uv run make docs
     - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
@@ -81,6 +83,7 @@ jobs:
     - name: Install Graphviz
       run: |
         if [ "$RUNNER_OS" == "Linux" ]; then
+          sudo apt-get update
           sudo apt-get install --yes graphviz graphviz-tools
         elif [ "$RUNNER_OS" == "macOS" ]; then
           brew install graphviz
