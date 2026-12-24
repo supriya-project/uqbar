@@ -116,3 +116,19 @@ uqbar_api_title = "Uqbar API"
 
 uqbar_book_strict = True
 uqbar_book_use_black = True
+
+
+def _format_generic_signature(
+    app, what, name, obj, options, signature, return_annotation
+):
+    # Give Sphinx Immaterial link targets for pre-PEP 695 TypeVar annotations.
+    parameters = {
+        "uqbar.enums.from_expr": "[E: enum.Enum]",
+        "uqbar.objects.new": "[T]",
+    }
+    if name in parameters and signature and signature.startswith("("):
+        return parameters[name] + signature, return_annotation
+
+
+def setup(app):
+    app.connect("autodoc-process-signature", _format_generic_signature)
