@@ -22,7 +22,9 @@ jobs:
     - name: Install Uqbar
       run: uv sync
     - name: Install graphviz
-      run: sudo apt-get install --yes graphviz
+      run: |
+        sudo apt-get update
+        sudo apt-get install --yes graphviz graphviz-tools
     - name: Build docs
       run: uv run make docs
     - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
