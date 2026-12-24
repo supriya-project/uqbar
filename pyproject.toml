@@ -35,7 +35,7 @@ license = {text = "MIT"}
 name = "uqbar"
 readme = "README.md"
 requires-python = ">=3.11"
-version = "0.10.1"
+version = "0.10.5"
 
 [project.urls]
 homepage = "https://github.com/supriya-project/uqbar"
